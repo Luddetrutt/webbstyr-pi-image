@@ -41,21 +41,35 @@ Installerar HACS och ett komplett set av frontend-kort och integrationer automat
 
 ## Användning
 
+### Alternativ 1 — Docker (enklast, inga beroenden att installera)
+
 ```bash
-# Klona repot
 git clone https://github.com/Luddetrutt/webbstyr-pi-image.git
 cd webbstyr-pi-image
 
-# Gör skriptet körbart
-chmod +x setup-pi.sh
+docker build -t webbstyr-pi-setup .
+docker run --rm webbstyr-pi-setup http://192.168.1.100:8123 ditt_token_här
+```
 
-# Kör med din HA-URL och token
+### Alternativ 2 — Bash direkt
+
+Kräver `curl`, `python3`, `jq` och Python-paketet `websockets`.
+
+```bash
+git clone https://github.com/Luddetrutt/webbstyr-pi-image.git
+cd webbstyr-pi-image
+
+chmod +x setup-pi.sh
 ./setup-pi.sh http://192.168.1.100:8123 ditt_token_här
 ```
 
 ### Exempel
 ```bash
-./setup-pi.sh http://homeassistant.local:8123 eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+# Docker
+docker run --rm webbstyr-pi-setup http://homeassistant.local:8123 eyJhbGci...
+
+# Bash
+./setup-pi.sh http://homeassistant.local:8123 eyJhbGci...
 ```
 
 ---
@@ -95,6 +109,7 @@ Starta om HA → Lägg till HACS under Inställningar → Integrationer → kör
 
 ```
 webbstyr-pi-image/
+├── Dockerfile     # Docker-image med alla beroenden
 ├── setup-pi.sh    # Huvudskript
 └── README.md      # Denna fil
 ```
